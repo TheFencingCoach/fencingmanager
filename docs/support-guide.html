@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fencing Manager Support Guide</title>
+  <meta name="description" content="Detailed user guide and support page for Fencing Manager." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#131b31;
+      --panel2:#1a2442;
+      --text:#edf3ff;
+      --muted:#b8c5e0;
+      --line:rgba(255,255,255,.12);
+      --accent:#5da8ff;
+      --accent2:#8d63ff;
+      --success:#39c287;
+      --warn:#f4be58;
+      --danger:#ef6b7b;
+      --epee:#7b61ff;
+      --foil:#56c1ff;
+      --sabre:#ff9d42;
+      --max:1120px;
+      --shadow:0 18px 44px rgba(0,0,0,.28);
+      --radius:20px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f4f7fc;
+        --panel:#fff;
+        --panel2:#f8faff;
+        --text:#10203a;
+        --muted:#55657b;
+        --line:rgba(16,32,58,.12);
+        --shadow:0 12px 28px rgba(16,32,58,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 420px at 10% -10%, rgba(93,168,255,.18), transparent 60%),
+        radial-gradient(900px 420px at 100% 0%, rgba(141,99,255,.14), transparent 55%),
+        var(--bg);
+    }
+    a{color:var(--accent)}
+    a:focus-visible,button:focus-visible{
+      outline:3px solid var(--warn);
+      outline-offset:3px;
+      border-radius:10px;
+    }
+    .skip{
+      position:absolute;left:12px;top:-48px;z-index:100;
+      background:var(--panel);border:1px solid var(--line);border-radius:10px;
+      padding:10px 14px;
+    }
+    .skip:focus{top:12px}
+    header,main,footer{width:min(calc(100% - 32px),var(--max));margin:0 auto}
+    header{padding:54px 0 24px}
+    .eyebrow{
+      display:inline-block;
+      font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--success);
+      background:rgba(57,194,135,.12);
+      border:1px solid rgba(57,194,135,.24);
+      padding:6px 10px;border-radius:999px;margin-bottom:14px;
+    }
+    h1,h2,h3{line-height:1.18;margin:0 0 12px}
+    h1{font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:-.03em}
+    h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+    h3{font-size:1.02rem}
+    p{margin:0 0 12px}
+    .lead{font-size:1.08rem;color:var(--muted);max-width:820px}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .meta span{
+      padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+      background:var(--panel);box-shadow:var(--shadow);color:var(--muted);font-size:.94rem;
+    }
+    .hero-card,.panel{
+      border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(255,255,255,.02),transparent),var(--panel);
+    }
+    .hero-card{padding:24px}
+    .panel{padding:22px}
+    .panel.alt{background:var(--panel2)}
+    .layout,.grid{display:grid;gap:18px}
+    .layout{margin:20px 0 28px}
+    @media (min-width:900px){
+      .layout.two{grid-template-columns:1.1fr .9fr}
+      .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    .nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .nav a{
+      text-decoration:none;padding:8px 12px;border-radius:999px;
+      background:rgba(93,168,255,.1);border:1px solid rgba(93,168,255,.22);color:var(--text);
+      font-size:.94rem;
+    }
+    ul{margin:10px 0 0;padding-left:1.2rem}
+    li+li{margin-top:8px}
+    .check{list-style:none;padding-left:0}
+    .check li{position:relative;padding-left:1.5rem}
+    .check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--success);font-weight:800}
+    .steps{counter-reset:step;list-style:none;padding-left:0;margin:14px 0 0}
+    .steps li{position:relative;padding-left:2.35rem;min-height:1.8rem}
+    .steps li::before{
+      counter-increment:step;content:counter(step);
+      position:absolute;left:0;top:.04rem;width:1.65rem;height:1.65rem;border-radius:999px;
+      display:grid;place-items:center;font-size:.84rem;font-weight:800;
+      background:rgba(93,168,255,.16);border:1px solid rgba(93,168,255,.24);color:var(--text);
+    }
+    .tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .tag{
+      padding:7px 10px;border-radius:999px;font-size:.9rem;border:1px solid var(--line);
+      background:rgba(255,255,255,.04)
+    }
+    .callout{
+      margin-top:14px;padding:12px 14px;border-left:4px solid var(--accent2);
+      background:rgba(141,99,255,.08);border-radius:0 14px 14px 0;color:var(--muted)
+    }
+    .tip{border-left-color:var(--success);background:rgba(57,194,135,.08)}
+    .warn{border-left-color:var(--warn);background:rgba(244,190,88,.12)}
+    .danger{border-left-color:var(--danger);background:rgba(239,107,123,.12)}
+    .kpi{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px
+    }
+    .kpi div{
+      padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)
+    }
+    .kpi strong{display:block;font-size:1.15rem}
+    .mini-title{
+      font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)
+    }
+    .mode-card{
+      padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)
+    }
+    .arch-grid{display:grid;gap:12px;margin-top:12px}
+    .arch{
+      border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.03)
+    }
+    .arch h3{display:flex;align-items:center;gap:8px}
+    .swatch{display:inline-block;width:10px;height:10px;border-radius:999px}
+    .footer-contact{text-align:center;padding:30px 18px}
+    .email{
+      display:inline-block;margin-top:8px;font-size:1.1rem;font-weight:700;
+      padding:10px 14px;border-radius:12px;background:rgba(93,168,255,.1);
+      border:1px solid rgba(93,168,255,.22);text-decoration:none;
+    }
+    footer{padding:8px 0 40px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="eyebrow">Support & User Guide</div>
+    <h1>Fencing Manager</h1>
+    <p class="lead">
+      Fencing Manager is a scorekeeping, match management, roster, analytics, and coaching app for fencing.
+      This guide is designed as a public support page for App Store review and real users, with extra detail on
+      coaching workflows, tactical tagging, video review, and archetype analysis.
+    </p>
+    <div class="meta" aria-label="App details">
+      <span>iPhone and iPad</span>
+      <span>Current app version: 1.0</span>
+      <span>Minimum iOS: 18.1</span>
+      <span>Supports widgets, Live Activities, optional iCloud sync, and Coaching Pro</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-card" aria-labelledby="quickstart-title">
+      <h2 id="quickstart-title">Quick start</h2>
+      <ol class="steps">
+        <li>Open the app and accept the Terms of Use on first launch.</li>
+        <li>Choose Able-Bodied or Para rules.</li>
+        <li>Select a weapon: épée, foil, or sabre.</li>
+        <li>Select a mode: Pool, Direct Elim, Team Relay, Dual Meet, or Coaching.</li>
+        <li>Start a new session or resume one already in progress from Home.</li>
+      </ol>
+      <div class="nav" aria-label="Guide navigation">
+        <a href="#home">Home</a>
+        <a href="#scoring">Bout Scoring</a>
+        <a href="#pool">Pool</a>
+        <a href="#relay">Relay</a>
+        <a href="#dual">Dual Meet</a>
+        <a href="#coaching">Coaching</a>
+        <a href="#archetypes">Archetypes</a>
+        <a href="#roster">Roster</a>
+        <a href="#history">History</a>
+        <a href="#settings">Settings</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </div>
+    </section>
+
+    <section class="layout two" id="home">
+      <article class="panel">
+        <h2>Home screen</h2>
+        <p>
+          Home is the launch point for nearly everything in the app. The intended flow is simple:
+          choose rules, choose weapon, choose format, then start or resume.
+        </p>
+        <ul class="check">
+          <li>Choose between Able-Bodied and Para (WPF) rules.</li>
+          <li>Select épée, foil, or sabre.</li>
+          <li>Pick Pool, Direct Elim, Team Relay, Dual Meet, or Coaching.</li>
+          <li>Resume in-progress sessions directly from Home.</li>
+          <li>Delete stale in-progress sessions you no longer need.</li>
+        </ul>
+        <div class="callout tip">
+          If the app detects an existing in-progress session for the selected mode, the primary button can switch to a resume action instead of creating a duplicate.
+        </div>
+      </article>
+      <aside class="panel alt">
+        <h2>Format options</h2>
+        <div class="tag-row">
+          <span class="tag">Pool</span>
+          <span class="tag">Direct Elim</span>
+          <span class="tag">Team Relay</span>
+          <span class="tag">Dual Meet</span>
+          <span class="tag">Coaching</span>
+        </div>
+        <ul>
+          <li><strong>Pool:</strong> full pool management or a quick 5-touch bout.</li>
+          <li><strong>Direct Elim:</strong> standard 15-touch or veteran 10-touch setup.</li>
+          <li><strong>Team Relay:</strong> cumulative relay scoring across legs.</li>
+          <li><strong>Dual Meet:</strong> NCAA-style meet workflow.</li>
+          <li><strong>Coaching:</strong> Quick Review, Detailed Review, or Video Review.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="grid two" id="scoring">
+      <article class="panel">
+        <h2>Bout scoring</h2>
+        <p>
+          Bout Scoring is the live officiating screen for individual bouts. It supports direct elimination,
+          quick bouts, and other bout-centered scoring flows.
+        </p>
+        <ul class="check">
+          <li>Large score panels for each fencer.</li>
+          <li>Central bout clock with start, pause, and time editing.</li>
+          <li>Penalty tools, medical timeout handling, and period management.</li>
+          <li>Shot clock support where applicable.</li>
+          <li>Para-specific non-combativity and break handling.</li>
+          <li>Outcome, analytics, audit log, and export options after completion.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Typical scoring workflow</h2>
+        <ol class="steps">
+          <li>Tap a fencer’s score panel to award a touch.</li>
+          <li>Use toolbar actions for penalty, medical, no-touch, period, or timeout controls.</li>
+          <li>Tap the bout clock to start or stop fencing time.</li>
+          <li>Long-press the timer when you need to edit clock values.</li>
+          <li>Confirm and lock the result when the bout is finished.</li>
+        </ol>
+        <div class="callout warn">
+          For direct elimination bouts, the app can generate and share a PDF scoresheet after confirmation.
+        </div>
+      </article>
+    </section>
+
+    <section class="grid two" id="pool">
+      <article class="panel">
+        <h2>Pool mode</h2>
+        <ul class="check">
+          <li><strong>Full Pool:</strong> create and run a multi-fencer round-robin pool.</li>
+          <li><strong>Quick Bout:</strong> launch a single 5-touch pool-style bout between two fencers.</li>
+          <li><strong>QR support:</strong> compatible pool-sheet QR codes can be scanned to speed up setup.</li>
+          <li>Track progress and review standings as the pool finishes.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Using pool mode</h2>
+        <ol class="steps">
+          <li>Select Pool from Home.</li>
+          <li>Choose Full Pool or Quick Bout.</li>
+          <li>Enter fencers manually, choose from roster, or scan a supported QR code.</li>
+          <li>Run bouts in order and let the app track progress.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="grid two" id="relay">
+      <article class="panel">
+        <h2>Team relay</h2>
+        <ul class="check">
+          <li>Relay setup flow for team-versus-team matches.</li>
+          <li>Leg-by-leg progression with cumulative team scoring.</li>
+          <li>Resume support for in-progress relay sessions.</li>
+          <li>Persistent history so you can leave and return later.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Relay workflow</h2>
+        <ol class="steps">
+          <li>Choose Team Relay on Home.</li>
+          <li>Set teams and lineups.</li>
+          <li>Score each leg as the match progresses.</li>
+          <li>Resume later from Home or History if needed.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="grid two" id="dual">
+      <article class="panel">
+        <h2>Dual meet</h2>
+        <ul class="check">
+          <li>Dedicated dual-meet setup flow.</li>
+          <li>Meet dashboard for overall meet tracking.</li>
+          <li>Persistent state for in-progress sessions.</li>
+          <li>Resume support from Home and History.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Dual meet workflow</h2>
+        <ol class="steps">
+          <li>Select Dual Meet from Home.</li>
+          <li>Set the teams and meet context.</li>
+          <li>Progress through the bout order inside the meet dashboard.</li>
+          <li>Return later using Resume if needed.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="layout two" id="coaching">
+      <article class="panel">
+        <h2>Coaching mode overview</h2>
+        <p>
+          Coaching mode is where the app shifts from pure scorekeeping into structured tactical analysis.
+          It is designed to help coaches and fencers understand not just <em>what</em> happened, but
+          <em>how</em> touches were created, received, and repeated.
+        </p>
+        <ul class="check">
+          <li>Live coaching sessions built on top of bout state.</li>
+          <li>Quick and detailed touch tagging workflows.</li>
+          <li>Pressure-state and strip-position capture.</li>
+          <li>Weapon-aware action coding.</li>
+          <li>Completion summaries with analytics and audit log.</li>
+          <li>PDF, CSV, and social-share outputs when available in your build.</li>
+        </ul>
+        <div class="callout tip">
+          Coaching mode can be used live during a bout, or after the fact through Video Review.
+        </div>
+      </article>
+      <aside class="panel alt">
+        <h2>Coaching Pro</h2>
+        <p>
+          The base app is a paid download. Coaching Pro is the optional subscription layer that unlocks
+          coaching workflows and roster features.
+        </p>
+        <ul>
+          <li>Monthly and yearly options are available in-app.</li>
+          <li>Restore Purchases is available from Settings.</li>
+          <li>Subscription status is shown inside Settings.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <h2>Three coaching workflows</h2>
+      <div class="grid three">
+        <div class="mode-card">
+          <h3>Quick Review</h3>
+          <p>Fast live tagging focused on pressure, initiative, and attack-in-preparation.</p>
+          <ul>
+            <li>Best when you need speed over depth.</li>
+            <li>Designed for live use during active coaching.</li>
+          </ul>
+        </div>
+        <div class="mode-card">
+          <h3>Detailed Review</h3>
+          <p>Full tactical coding with tempo, action type, and strip-position context.</p>
+          <ul>
+            <li>Better when you want richer post-bout analytics.</li>
+            <li>Useful for athlete development and pattern review.</li>
+          </ul>
+        </div>
+        <div class="mode-card">
+          <h3>Video Review</h3>
+          <p>Import bout video and annotate touches against playback.</p>
+          <ul>
+            <li>Supports imports from Photos and Files.</li>
+            <li>Built for post-bout tagging, review, and export.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <h2>How touch capture works</h2>
+        <p>
+          In live coaching mode, score buttons serve two purposes:
+        </p>
+        <ul class="check">
+          <li><strong>Tap:</strong> quick capture for faster live tagging.</li>
+          <li><strong>Long-press:</strong> detailed capture for full tactical coding.</li>
+        </ul>
+        <p>
+          Depending on the workflow, the app can record:
+        </p>
+        <ul>
+          <li>scoring side</li>
+          <li>score before and after the touch</li>
+          <li>period and bout clock</li>
+          <li>pressure state</li>
+          <li>strip zone and lane</li>
+          <li>who initiated</li>
+          <li>whether the action scored in preparation</li>
+          <li>tempo</li>
+          <li>action type</li>
+          <li>derived archetype</li>
+          <li>optional notes and structured coaching comments</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Pressure and strip controls</h2>
+        <p>
+          Coaching mode includes two major tactical context tools:
+        </p>
+        <ul class="check">
+          <li><strong>Pressure slider:</strong> records who is pushing whom on the strip.</li>
+          <li><strong>Strip position grid:</strong> records where the action began.</li>
+        </ul>
+        <p>
+          Pressure states include Left Pushes, Right Pushes, Neutral, and Both Pushing.
+          The strip grid uses five zone columns and three lateral lanes so you can tag
+          both depth and side of strip.
+        </p>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <h2>Weapon-specific coaching tools</h2>
+        <p>
+          The app filters coaching actions by weapon so the coding matches the tactical reality of the weapon and format.
+        </p>
+        <ul>
+          <li><strong>Épée:</strong> supports actions such as lunge, flèche, parry-riposte, counterattack, flick, toe touch, remise, and beat attack.</li>
+          <li><strong>Foil:</strong> includes lunge, flèche, parry-riposte, counterattack, flick, remise, beat attack, and point in line.</li>
+          <li><strong>Sabre:</strong> includes lunge, flunge, parry-riposte, counterattack, remise, beat attack, and point in line.</li>
+          <li><strong>Para:</strong> removes actions that do not fit wheelchair fencing, such as flèche, flunge, and toe touch.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Live shortcuts by weapon</h2>
+        <ul class="check">
+          <li><strong>Épée:</strong> includes a Double button and no-touch support.</li>
+          <li><strong>Foil:</strong> includes per-side Off Target buttons that record context without awarding a point.</li>
+          <li><strong>Sabre:</strong> includes preparation / box shortcuts for able-bodied sabre workflows.</li>
+          <li><strong>Para:</strong> adds para non-combativity and break controls inside coaching mode.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <h2>Cards, periods, and para breaks</h2>
+        <ul class="check">
+          <li>Issue regular cards directly from coaching mode.</li>
+          <li>Issue P-cards and track them in the coaching card sheet.</li>
+          <li>Open manual period controls from inside the session.</li>
+          <li>Run para-specific break flows, including disability and wheelchair-damage breaks.</li>
+          <li>Use the same bout-state backbone as scoring mode while keeping coaching data attached to the touches.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Completion tabs</h2>
+        <p>
+          When a coaching bout ends, the completion overlay can surface multiple views:
+        </p>
+        <ul>
+          <li><strong>Result:</strong> final score and confirmation / lock controls</li>
+          <li><strong>Analytics:</strong> coaching-specific statistics and archetype profile</li>
+          <li><strong>Audit Log:</strong> event-by-event history of what happened in the bout</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Coaching analytics explained</h2>
+      <p>
+        The analytics layer is designed to help you identify patterns instead of isolated touches.
+      </p>
+      <div class="kpi">
+        <div><span class="mini-title">Scoring Ratio</span><strong>Scored ÷ Conceded</strong>Shows whether the fencer is coming out ahead overall.</div>
+        <div><span class="mini-title">Archetype Profile</span><strong>Radar + success rate</strong>Shows how often a fencer lives in each archetype and how often they score there.</div>
+        <div><span class="mini-title">Push / Pull</span><strong>Pressure profile</strong>Shows whether the fencer is more often the pusher or the one drawing pressure.</div>
+        <div><span class="mini-title">Attack Init</span><strong>Initiation profile</strong>Shows how often the fencer initiates the attack versus receiving it.</div>
+        <div><span class="mini-title">AIP</span><strong>Attack in preparation</strong>Tracks how often the fencer scores in the opponent’s preparation.</div>
+        <div><span class="mini-title">Single Light %</span><strong>Attack / defense quality</strong>Separates attack success, defense success, and off-target rates when available.</div>
+        <div><span class="mini-title">Action Types</span><strong>Technique distribution</strong>Shows which actions are actually being used and scored.</div>
+        <div><span class="mini-title">Tempo</span><strong>1 / 2 / 3 tempo</strong>Shows whether the fencer is winning in single, multi-tempo, or remise-style exchanges.</div>
+        <div><span class="mini-title">Strip Position</span><strong>5×3 heatmap</strong>Shows where scoring actions are happening on the strip.</div>
+        <div><span class="mini-title">Capture Coverage</span><strong>Quick vs Detailed</strong>Shows how much of the bout was coded at full detail.</div>
+      </div>
+    </section>
+
+    <section class="layout two" id="archetypes">
+      <article class="panel">
+        <h2>Archetypes in coaching mode</h2>
+        <p>
+          Fencing Manager uses four archetypes in its coaching analytics: Offensive, Counter-Offensive,
+          Defensive, and Swarming. These are built from the combination of two tactical axes:
+        </p>
+        <ul class="check">
+          <li><strong>Push or Pull:</strong> whether the fencer is exerting pressure or drawing the opponent forward.</li>
+          <li><strong>Attack or Defend:</strong> whether the fencer initiated the attack or received it.</li>
+        </ul>
+        <p>
+          In practical terms, the archetypes are:
+        </p>
+        <ul>
+          <li><strong>Offensive:</strong> Push + Attack</li>
+          <li><strong>Counter-Offensive:</strong> Pull + Attack</li>
+          <li><strong>Defensive:</strong> Pull + Defend</li>
+          <li><strong>Swarming:</strong> Push + Defend</li>
+        </ul>
+        <div class="callout tip">
+          The app does not treat archetypes as personality labels. They are bout-state patterns that can shift touch to touch as score, distance, and initiative change.
+        </div>
+      </article>
+      <aside class="panel alt">
+        <h2>Why archetypes matter</h2>
+        <p>
+          Archetypes help explain <em>how</em> a fencer is succeeding, not just whether they won the touch.
+          They are especially useful for identifying tactical overreliance, adaptability, and how a bout changes
+          once one side takes the lead.
+        </p>
+        <p>
+          In the coaching analytics view, the archetype radar and success rates help answer questions like:
+        </p>
+        <ul>
+          <li>Where does this fencer spend most of the bout?</li>
+          <li>Which archetype actually produces touches?</li>
+          <li>Does the fencer score more by initiating or by receiving?</li>
+          <li>Can the fencer change gears when the score situation changes?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <h2>Archetype guide</h2>
+      <div class="arch-grid">
+        <div class="arch">
+          <h3><span class="swatch" style="background:#ff6b6b"></span> Offensive</h3>
+          <p>
+            The offensive fencer pushes, creates pressure, and initiates. This style is proactive and bold:
+            it tries to force openings rather than wait for them.
+          </p>
+          <ul>
+            <li><strong>Best fit:</strong> fencers who like initiative, preparation, and controlling space</li>
+            <li><strong>In the app:</strong> shows up when the fencer is pushing and also initiating</li>
+            <li><strong>What to watch:</strong> whether initiative is producing single lights or just exposing the fencer to counters</li>
+          </ul>
+        </div>
+
+        <div class="arch">
+          <h3><span class="swatch" style="background:#5da8ff"></span> Counter-Offensive</h3>
+          <p>
+            The counter-offensive fencer invites pressure, draws the opponent forward, and attacks into the opponent’s movement or preparation.
+          </p>
+          <ul>
+            <li><strong>Best fit:</strong> fencers with timing, distance sense, and confidence attacking off the pull</li>
+            <li><strong>In the app:</strong> shows up when the fencer is pulling but still initiating the scoring action</li>
+            <li><strong>What to watch:</strong> AIP rate, distance traps, and how often the fencer scores before the opponent settles</li>
+          </ul>
+        </div>
+
+        <div class="arch">
+          <h3><span class="swatch" style="background:#39c287"></span> Defensive</h3>
+          <p>
+            The defensive fencer draws the attack and solves it through defense, disruption, and response rather than passive retreat.
+          </p>
+          <ul>
+            <li><strong>Best fit:</strong> fencers with strong blade work, second intention, and provocative defense</li>
+            <li><strong>In the app:</strong> shows up when the fencer is pulling and receiving the opponent’s initiative</li>
+            <li><strong>What to watch:</strong> defense success rate, parry-riposte patterns, and whether defense is still creating real scoring chances</li>
+          </ul>
+        </div>
+
+        <div class="arch">
+          <h3><span class="swatch" style="background:#f4be58"></span> Swarming</h3>
+          <p>
+            The swarmer applies pressure without necessarily initiating first, compressing the opponent’s space until the opponent breaks and attacks on bad terms.
+          </p>
+          <ul>
+            <li><strong>Best fit:</strong> fencers with strong distance control, presence, and pressure without rushing</li>
+            <li><strong>In the app:</strong> shows up when the fencer is pushing while receiving the final initiative</li>
+            <li><strong>What to watch:</strong> whether pressure is productive or whether it drifts into empty forward motion</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warn">
+        A strong fencer should not expect to live in only one archetype all bout long. Good opponents and changing score states force tactical shifts.
+      </div>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <h2>Video review</h2>
+        <p>
+          Video Review is the post-bout coaching workflow for imported video.
+        </p>
+        <ul class="check">
+          <li>Import video from Photo Library or the Files app.</li>
+          <li>Create a session tied to weapon, fencers, and event context.</li>
+          <li>Tag touches against the video timeline.</li>
+          <li>Resume incomplete video reviews from Home or History.</li>
+          <li>Generate summary artifacts and export annotated outputs when available.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Using video review</h2>
+        <ol class="steps">
+          <li>Choose Coaching and start a video review workflow.</li>
+          <li>Select the fencers and session context.</li>
+          <li>Import a video from Photos or Files.</li>
+          <li>Play, scrub, and step through the bout while tagging moments.</li>
+          <li>Save the session and return later if needed.</li>
+        </ol>
+        <div class="callout warn">
+          Large iCloud-backed videos may take longer to import. If Photos import is slow, the Files route may be more reliable.
+        </div>
+      </article>
+    </section>
+
+    <section class="grid two" id="roster">
+      <article class="panel">
+        <h2>Roster management</h2>
+        <p>
+          Roster stores reusable athlete profiles and coaching context so you do not have to type the same data every session.
+        </p>
+        <ul class="check">
+          <li>Create and edit fencer profiles.</li>
+          <li>Store names, club, school/team, rating, category, country, handedness, grip, and profile notes.</li>
+          <li>Attach profile photos from the photo library.</li>
+          <li>Reuse rostered fencers during bout and coaching setup.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Typical roster use</h2>
+        <ol class="steps">
+          <li>Open the Roster tab.</li>
+          <li>Create a fencer or edit an existing one.</li>
+          <li>Add optional details and a profile photo.</li>
+          <li>Use the roster entry in future bouts, coaching sessions, and exports.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="grid two" id="history">
+      <article class="panel">
+        <h2>Match history</h2>
+        <ul class="check">
+          <li>View saved and completed sessions.</li>
+          <li>Resume in-progress pool, direct elimination, relay, dual meet, coaching, and video review sessions.</li>
+          <li>Delete records you no longer want to keep.</li>
+          <li>Use history as the long-term record of activity inside the app.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>What gets saved</h2>
+        <ul>
+          <li>match and bout state</li>
+          <li>scoring progress</li>
+          <li>completion status</li>
+          <li>coaching session context</li>
+          <li>video review session metadata</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="grid two" id="settings">
+      <article class="panel">
+        <h2>Settings</h2>
+        <ul class="check">
+          <li>Para fencing toggle</li>
+          <li>Haptic feedback</li>
+          <li>Reduce animations</li>
+          <li>Audio cues and sound volume</li>
+          <li>High contrast, large score display, and VoiceOver announcements</li>
+          <li>Language selection</li>
+          <li>iCloud sync control</li>
+          <li>Subscription restore and management</li>
+          <li>Privacy Policy and Terms of Use links</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Optional permissions and services</h2>
+        <ul>
+          <li><strong>Camera:</strong> optional bout video capture and QR scanning</li>
+          <li><strong>Microphone:</strong> optional audio during bout video recording</li>
+          <li><strong>Photos:</strong> importing profile photos and coaching videos</li>
+          <li><strong>Files:</strong> importing coaching videos</li>
+          <li><strong>iCloud:</strong> optional sync across devices when enabled</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="grid two" id="troubleshooting">
+      <article class="panel">
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>Video import fails:</strong> try the Files app instead of Photos, especially for large iCloud-backed files.</li>
+          <li><strong>Sync does not appear to work:</strong> confirm iCloud sync is enabled and the device is signed into iCloud.</li>
+          <li><strong>An old session keeps showing up:</strong> delete the stale in-progress session from Home or History.</li>
+          <li><strong>The interface feels too busy:</strong> enable Reduce Animations and High Contrast in Settings.</li>
+          <li><strong>Coaching access is missing:</strong> use Restore Purchases from Settings.</li>
+        </ul>
+      </article>
+      <article class="panel alt">
+        <h2>Before contacting support</h2>
+        <ol class="steps">
+          <li>Force close and reopen the app.</li>
+          <li>Confirm the device is running iOS 18.1 or later.</li>
+          <li>Note whether the issue is tied to a specific mode, weapon, or imported file.</li>
+          <li>Include whether iCloud sync or Coaching Pro is enabled.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="panel footer-contact" id="contact">
+      <h2>Contact support</h2>
+      <p>
+        If you need help with Fencing Manager, have a question about a workflow, or want to report a bug,
+        contact support by email.
+      </p>
+      <a class="email" href="mailto:damien@thefencingcoach.com">damien@thefencingcoach.com</a>
+      <p style="margin-top:14px;color:var(--muted)">
+        Please include your device, iOS version, the feature you were using, and the steps that led to the issue.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fencing Manager Support Guide</p>
+  </footer>
+</body>
+</html>
